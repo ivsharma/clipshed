@@ -75,7 +75,7 @@ Implemented in `src-tauri`. The Android server lives under
 - `youtubedl-android` 0.18.1 provides Python, yt-dlp, ffmpeg, and QuickJS. yt-dlp
   updates automatically on first launch and from Settings.
 - A foreground `DownloadService` keeps downloads alive when the app is
-  backgrounded and shows progress in a notification.
+  backgrounded and shows progress and completion notifications.
 - Finished files are published to `Downloads/Clipshed` through MediaStore.
   The shared UI detects Android and calls `POST /api/jobs/{id}/save` instead of
   navigating to a file URL.
@@ -102,7 +102,8 @@ Verified on an Android 15 x86_64 emulator:
 - MP3 is 10.02 s, 192 kbps stereo;
 - Both produces MP4 + MP3 from one MP4 download;
 - saving writes to `Downloads/Clipshed` (duplicate names become `(1)`);
-- a download completes while the app is backgrounded, then the service stops;
+- a download completes while the app is backgrounded, then the service stops
+  and a completion notification opens the app when tapped;
 - cancel leaves no service or temp files;
 - settings, history persistence, and update checks work;
 - the Paste button reads the clipboard and fills the URL field;

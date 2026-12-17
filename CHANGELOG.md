@@ -7,6 +7,23 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- Android: finished downloads now post a system completion notification
+  (“Download complete”) that opens Clipshed when tapped. It names the finished
+  file, or both files for “Both”, and uses a high-importance notification
+  channel. Android 13+ still requires notification permission. (#2)
+
+### Security
+
+- Updated Vite from 8.3.6 to 8.4.4 to address CVE-2026-140097, a critical
+  remote-code-execution issue in a network-exposed Vite dev server.
+- Updated the Rust `cookie` crate from 0.18.2 to 0.18.3 to address
+  CVE-2026-140014.
+- Refreshed the dependency graph after the Electron removal, clearing stale
+  Dependabot alerts, and dismissed the Linux-only `glib` advisory as not used
+  on the Windows and Android targets.
+
 ## [2.0.0] - 2026-11-19
 
 ### Added

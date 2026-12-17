@@ -28,7 +28,7 @@ Most downloaders fetch the entire video, then make you trim it afterward. Clipsh
 - **Local and private** — yt-dlp and ffmpeg run on your machine. No account, no cloud, no uploads.
 - **Real job handling** — queue, live progress, cancellation, history, and cleanup.
 - **Windows desktop app** - Tauri 2 + WebView2 with a bundled Node sidecar, yt-dlp, ffmpeg, and QuickJS. No Node install or dev server on the target machine.
-- **Android app** - Tauri 2 with a Kotlin/Ktor server and on-device `youtubedl-android` downloads saved to `Downloads/Clipshed`.
+- **Android app** - Tauri 2 with a Kotlin/Ktor server and on-device `youtubedl-android` downloads saved to `Downloads/Clipshed`, with progress and completion notifications.
 
 ## Supported platforms
 
@@ -77,7 +77,7 @@ npm run tauri:windows:build
 Output:
 
 ```text
-src-tauri\target\release\bundle\nsis\Clipshed_2.0.0_x64-setup.exe
+src-tauri\target\release\bundle\nsis\Clipshed_2.1.0_x64-setup.exe
 ```
 
 For development:

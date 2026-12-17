@@ -323,6 +323,13 @@ class JobManager(
         }
         emit(job, "done")
         persist()
+        val filenames = listOfNotNull(result.video.filename, result.audio?.filename)
+        val message = if (filenames.size == 1) {
+            "${filenames[0]} is ready to save"
+        } else {
+            "${filenames.joinToString(" and ")} are ready to save"
+        }
+        DownloadService.notifyCompleted(context, job.id, message)
         finishNotification()
     }
 

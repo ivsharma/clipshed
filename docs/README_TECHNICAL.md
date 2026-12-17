@@ -520,7 +520,7 @@ Kotlin paths below are relative to
 | `server/ProbeService.kt` | yt-dlp metadata probe, cache, timeout, quality building |
 | `server/Downloader.kt` | yt-dlp download, progress parsing, MP3 extraction, duration |
 | `server/JobManager.kt` | Queue, lifecycle, SSE, cancellation, persistence, cleanup |
-| `server/DownloadService.kt` | Foreground service and progress notification |
+| `server/DownloadService.kt` | Foreground service, progress and completion notifications |
 | `server/MediaStoreSaver.kt` | Copies finished files to `Downloads/Clipshed` |
 | `server/SettingsStore.kt` | Settings JSON and cookie-file handling |
 | `server/Updates.kt` | GitHub release check |
@@ -611,8 +611,11 @@ mobile and should not be renamed without changing both servers and the UI.
 The background service is separate from the job worker. `JobManager` calls
 `DownloadService.start()` when a job is queued, updates it at most once per
 second, and stops it when no jobs remain. The service uses a low-importance
-“Downloads” channel and an ongoing progress notification. Android 13+ requires
-the `POST_NOTIFICATIONS` runtime permission, requested in `MainActivity`.
+“Downloads” channel and an ongoing progress notification. When a job completes,
+`DownloadService.notifyCompleted()` posts a high-importance “Download complete”
+notification on a separate channel, naming the finished file (or both files for
+“Both”); tapping it opens Clipshed and clears the notification. Android 13+
+requires the `POST_NOTIFICATIONS` runtime permission, requested in `MainActivity`.
 
 The manifest declares `INTERNET`, `FOREGROUND_SERVICE`,
 `FOREGROUND_SERVICE_DATA_SYNC`, and `POST_NOTIFICATIONS`; the service is declared
@@ -1085,7 +1088,7 @@ builds. Commit SHAs identify individual pushes; Git tags identify releases.
 Tauri artifact names come from `tauri.conf.json`:
 
 ```text
-Clipshed_2.0.0_x64-setup.exe
+Clipshed_2.1.0_x64-setup.exe
 app-arm64-release.apk
 ```
 
@@ -1109,8 +1112,8 @@ Windows, Tauri reads it through `app.package_info()`; on Android, through
    The script checks versions, typechecks, runs tests and desktop checks, builds
    the frontend and server bundle, bumps the root/workspace versions, updates
    `package-lock.json`, the Tauri config, `Cargo.toml`, and `Cargo.lock`,
-   promotes the changelog notes, commits `chore(release): v2.0.0`, and creates
-   the annotated tag `v2.0.0`. It does not push.
+   promotes the changelog notes, commits `chore(release): v2.1.0`, and creates
+   the annotated tag `v2.1.0`. It does not push.
 4. Push the commit and tag:
 
    ```powershell
@@ -1187,6 +1190,12 @@ The Windows toast is sent after a download finishes. Check Windows Settings →
 System → Notifications for Clipshed, turn off Focus Assist/Do Not Disturb, and
 try an installed build rather than a raw debug executable. The toast is a
 completion notice; it has no click action.
+
+**Android completion notification does not appear**<br>
+Android posts a “Download complete” notification when a job finishes. Check
+Android Settings → Apps → Clipshed → Notifications, allow notifications and the
+“Download complete” channel, and turn off Do Not Disturb. Android 13+ also
+requires accepting the notification permission prompt when Clipshed starts.
 
 **The desktop app shows old downloads or settings after switching builds**<br>
 The installed Tauri app and source development runs share
